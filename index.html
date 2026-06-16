@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ginger Thai – Authentic Thai Cuisine in Katy, TX</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Karla:wght@300;400;500;600;700&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',sans-serif;background:#fdfaf5;color:#1c1917;line-height:1.6}
+img{max-width:100%}
+a{text-decoration:none;color:inherit}
+
+/* ── Tokens ── */
+:root{
+  --green-900:#064e3b;
+  --green-800:#065f46;
+  --green-700:#047857;
+  --gold-700:#a16207;
+  --gold-500:#ca8a04;
+  --gold-400:#eab308;
+  --cream:#fdfaf5;
+  --cream-dark:#f5f0e8;
+  --charcoal:#1c1917;
+  --charcoal-light:#44403c;
+  --shadow-warm:0 4px 24px rgba(6,78,59,.12);
+  --shadow-gold:0 2px 12px rgba(161,98,7,.18);
+  --radius:12px;
+  --transition:300ms ease;
+}
+
+/* ── Typography ── */
+h1,h2,h3,.brand{font-family:'Playfair Display SC',serif}
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(6,78,59,.97);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid rgba(202,138,4,.25);
+  transition:var(--transition);
+}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:68px;
+}
+.nav-logo{
+  font-family:'Playfair Display SC',serif;
+  font-size:1.35rem;color:#fdfaf5;letter-spacing:.04em;
+}
+.nav-logo span{color:var(--gold-400)}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{
+  color:rgba(253,250,245,.85);font-size:.9rem;font-weight:500;
+  letter-spacing:.03em;transition:color var(--transition);
+}
+.nav-links a:hover{color:var(--gold-400)}
+.btn-order-nav{
+  background:var(--gold-500);color:#fff;border:none;
+  padding:9px 20px;border-radius:8px;font-family:'Karla',sans-serif;
+  font-size:.88rem;font-weight:700;cursor:pointer;letter-spacing:.04em;
+  transition:background var(--transition),transform var(--transition);
+}
+.btn-order-nav:hover{background:var(--gold-700);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:2px;background:#fdfaf5;border-radius:2px;transition:var(--transition)}
+.mobile-menu{
+  display:none;position:fixed;top:68px;left:0;right:0;z-index:999;
+  background:var(--green-900);padding:16px 24px 24px;
+  border-bottom:2px solid var(--gold-500);
+}
+.mobile-menu.open{display:block}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.mobile-menu a{color:#fdfaf5;font-size:1rem;font-weight:500;display:block;padding:6px 0}
+.mobile-menu .btn-order-nav{width:100%;text-align:center;margin-top:8px}
+
+/* ══════════════════════════════════════════
+   HERO
+══════════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  background:
+    linear-gradient(160deg,rgba(6,78,59,.88) 0%,rgba(6,78,59,.72) 45%,rgba(28,25,23,.85) 100%),
+    url('images/restaurant-warm.jpg') center/cover no-repeat;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:100px 24px 60px;position:relative;overflow:hidden;
+}
+.hero-deco{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 30%,rgba(202,138,4,.08) 0%,transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%,rgba(6,95,70,.4) 0%,transparent 70%);
+}
+.hero-content{max-width:760px;z-index:1;position:relative}
+.hero-badge{
+  display:inline-block;background:rgba(202,138,4,.18);
+  border:1px solid rgba(202,138,4,.45);color:var(--gold-400);
+  font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:6px 16px;border-radius:100px;margin-bottom:24px;
+}
+.hero-content h1{
+  font-size:clamp(2.2rem,6vw,4rem);color:#fdfaf5;
+  line-height:1.15;margin-bottom:20px;text-shadow:0 2px 16px rgba(0,0,0,.3);
+}
+.hero-content h1 em{font-style:normal;color:var(--gold-400)}
+.hero-sub{
+  color:rgba(253,250,245,.78);font-size:1.1rem;font-weight:400;
+  max-width:520px;margin:0 auto 36px;line-height:1.7;
+}
+.hero-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-primary{
+  background:var(--gold-500);color:#fff;border:none;
+  padding:14px 32px;border-radius:10px;font-family:'Karla',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.04em;
+  transition:background var(--transition),transform var(--transition),box-shadow var(--transition);
+  box-shadow:var(--shadow-gold);
+}
+.btn-primary:hover{background:var(--gold-700);transform:translateY(-2px);box-shadow:0 6px 20px rgba(161,98,7,.35)}
+.btn-secondary{
+  background:transparent;color:#fdfaf5;
+  border:2px solid rgba(253,250,245,.45);
+  padding:13px 30px;border-radius:10px;font-family:'Karla',sans-serif;
+  font-size:1rem;font-weight:600;cursor:pointer;letter-spacing:.04em;
+  transition:border-color var(--transition),background var(--transition),transform var(--transition);
+}
+.btn-secondary:hover{border-color:#fdfaf5;background:rgba(253,250,245,.08);transform:translateY(-2px)}
+.hero-scroll{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  color:rgba(253,250,245,.45);font-size:.75rem;letter-spacing:.1em;
+  text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.scroll-arrow{width:1px;height:32px;background:linear-gradient(to bottom,rgba(253,250,245,.4),transparent);margin:0 auto}
+
+/* ══════════════════════════════════════════
+   FEATURES BAR
+══════════════════════════════════════════ */
+#features{
+  background:var(--green-900);
+  border-top:3px solid var(--gold-500);
+  border-bottom:3px solid var(--gold-500);
+}
+.features-inner{
+  max-width:900px;margin:0 auto;padding:40px 24px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center;
+}
+.feat-icon{
+  width:52px;height:52px;margin:0 auto 14px;
+  background:rgba(202,138,4,.15);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(202,138,4,.35);
+}
+.feat-icon svg{width:24px;height:24px;fill:var(--gold-400)}
+.features-inner h3{color:#fdfaf5;font-family:'Playfair Display SC',serif;font-size:1rem;margin-bottom:6px}
+.features-inner p{color:rgba(253,250,245,.65);font-size:.88rem}
+
+/* ══════════════════════════════════════════
+   ABOUT
+══════════════════════════════════════════ */
+#about{padding:100px 24px;background:var(--cream)}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-text .section-tag{
+  display:inline-block;color:var(--gold-700);font-size:.78rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+}
+.about-text h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--green-900);margin-bottom:20px;line-height:1.2}
+.about-text p{color:var(--charcoal-light);font-size:1rem;line-height:1.8;margin-bottom:16px}
+.about-text p:last-child{margin-bottom:0}
+.about-info{margin-top:28px;display:flex;flex-direction:column;gap:10px}
+.about-info-item{display:flex;align-items:flex-start;gap:12px}
+.about-info-item svg{width:18px;height:18px;fill:var(--gold-700);flex-shrink:0;margin-top:2px}
+.about-info-item span{font-size:.92rem;color:var(--charcoal-light)}
+.about-deco{position:relative}
+.deco-frame{
+  background:linear-gradient(135deg,var(--green-900) 0%,var(--green-800) 100%);
+  border-radius:20px;color:#fdfaf5;text-align:center;
+  box-shadow:var(--shadow-warm);position:relative;overflow:hidden;
+}
+.deco-photo{
+  width:100%;height:220px;object-fit:cover;display:block;
+}
+.deco-content{padding:36px 40px 40px}
+.deco-frame::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(202,138,4,.1);pointer-events:none;
+}
+.deco-frame::after{
+  content:'';position:absolute;bottom:-40px;left:-20px;
+  width:120px;height:120px;border-radius:50%;
+  background:rgba(202,138,4,.08);pointer-events:none;
+}
+.deco-number{font-size:4rem;font-weight:700;color:var(--gold-400);font-family:'Playfair Display SC',serif;display:block;margin-bottom:4px}
+.deco-label{font-size:.85rem;opacity:.75;letter-spacing:.06em;display:block;margin-bottom:32px}
+.deco-divider{width:40px;height:2px;background:var(--gold-500);margin:0 auto 32px}
+.deco-quote{font-size:1.05rem;line-height:1.7;opacity:.88;font-style:italic}
+
+/* ══════════════════════════════════════════
+   MENU
+══════════════════════════════════════════ */
+#menu{padding:100px 24px;background:var(--cream-dark)}
+.section-header{text-align:center;margin-bottom:52px}
+.section-header .section-tag{
+  display:inline-block;color:var(--gold-700);font-size:.78rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+}
+.section-header h2{font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--green-900)}
+.section-header p{color:var(--charcoal-light);margin-top:10px;font-size:1rem}
+.menu-tabs{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:44px;
+}
+.tab-btn{
+  background:transparent;border:2px solid var(--green-800);
+  color:var(--green-800);padding:9px 20px;border-radius:100px;
+  font-family:'Karla',sans-serif;font-size:.88rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);letter-spacing:.03em;
+}
+.tab-btn:hover,.tab-btn.active{
+  background:var(--green-900);color:#fdfaf5;border-color:var(--green-900);
+}
+.menu-panel{display:none}
+.menu-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.menu-category-banner{
+  grid-column:1/-1;border-radius:var(--radius);overflow:hidden;
+  height:180px;position:relative;margin-bottom:8px;
+}
+.menu-category-banner img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+.menu-category-banner-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(6,78,59,.82) 0%,rgba(6,78,59,.3) 60%,transparent 100%);
+  display:flex;align-items:center;padding:0 28px;
+}
+.menu-category-banner-overlay h3{
+  font-family:'Playfair Display SC',serif;
+  color:#fdfaf5;font-size:1.6rem;text-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.menu-card{
+  background:#fff;border-radius:var(--radius);padding:20px;
+  box-shadow:0 2px 12px rgba(6,78,59,.07);
+  border:1px solid rgba(6,78,59,.07);
+  display:flex;flex-direction:column;gap:8px;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.menu-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-warm)}
+.menu-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.menu-card h4{font-size:1rem;font-weight:600;color:var(--charcoal);line-height:1.3}
+.menu-price{font-size:1rem;font-weight:700;color:var(--green-800);white-space:nowrap}
+.menu-card p{font-size:.85rem;color:var(--charcoal-light);line-height:1.5;flex:1}
+.menu-spice{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px}
+.spice-mild{background:rgba(6,78,59,.1);color:var(--green-800)}
+.spice-spicy{background:rgba(239,68,68,.1);color:#dc2626}
+.spice-hot{background:rgba(239,68,68,.18);color:#b91c1c}
+.btn-add{
+  background:var(--green-900);color:#fff;border:none;
+  padding:8px 16px;border-radius:8px;font-family:'Karla',sans-serif;
+  font-size:.82rem;font-weight:600;cursor:pointer;margin-top:4px;
+  transition:background var(--transition),transform var(--transition);
+  display:flex;align-items:center;gap:6px;align-self:flex-start;
+}
+.btn-add:hover{background:var(--green-700);transform:translateY(-1px)}
+.btn-add svg{width:14px;height:14px;fill:#fff}
+
+/* ══════════════════════════════════════════
+   ORDER SECTION
+══════════════════════════════════════════ */
+#order{padding:100px 24px;background:var(--cream)}
+.pickup-banner{
+  background:var(--green-900);color:#fdfaf5;
+  border-left:5px solid var(--gold-500);
+  padding:16px 24px;border-radius:var(--radius);
+  margin-bottom:44px;display:flex;align-items:center;gap:14px;
+  max-width:700px;
+}
+.pickup-banner svg{width:24px;height:24px;fill:var(--gold-400);flex-shrink:0}
+.pickup-banner strong{font-size:1rem;display:block}
+.pickup-banner span{font-size:.88rem;opacity:.8}
+.order-layout{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:start}
+.order-menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.order-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+.order-tab-btn{
+  background:transparent;border:1.5px solid var(--green-800);
+  color:var(--green-800);padding:7px 14px;border-radius:100px;
+  font-family:'Karla',sans-serif;font-size:.82rem;font-weight:600;
+  cursor:pointer;transition:all var(--transition);
+}
+.order-tab-btn:hover,.order-tab-btn.active{background:var(--green-900);color:#fdfaf5;border-color:var(--green-900)}
+.order-panel{display:none}
+.order-panel.active{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.order-card{
+  background:#fff;border-radius:var(--radius);padding:16px;
+  box-shadow:0 2px 8px rgba(6,78,59,.06);border:1px solid rgba(6,78,59,.07);
+}
+.order-card h4{font-size:.92rem;font-weight:600;margin-bottom:4px}
+.order-card .order-price{font-size:.9rem;font-weight:700;color:var(--green-800)}
+.order-card .order-desc{font-size:.8rem;color:var(--charcoal-light);margin-bottom:10px;line-height:1.4}
+.btn-add-order{
+  width:100%;background:var(--green-900);color:#fff;border:none;
+  padding:8px;border-radius:8px;font-family:'Karla',sans-serif;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  transition:background var(--transition);
+}
+.btn-add-order:hover{background:var(--green-700)}
+
+/* Cart sidebar */
+.cart-sidebar{
+  background:#fff;border-radius:16px;padding:24px;
+  box-shadow:var(--shadow-warm);border:1px solid rgba(6,78,59,.1);
+  position:sticky;top:88px;
+}
+.cart-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.cart-header h3{font-size:1.1rem;color:var(--green-900)}
+.cart-count-badge{
+  background:var(--gold-500);color:#fff;
+  font-size:.75rem;font-weight:700;
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-empty{text-align:center;padding:32px 0;color:var(--charcoal-light);font-size:.9rem}
+.cart-empty svg{width:40px;height:40px;fill:rgba(6,78,59,.18);margin:0 auto 12px;display:block}
+.cart-items{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;max-height:280px;overflow-y:auto}
+.cart-item{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(6,78,59,.07)}
+.cart-item:last-child{border-bottom:none;padding-bottom:0}
+.cart-item-name{flex:1;font-size:.88rem;font-weight:500}
+.cart-item-controls{display:flex;align-items:center;gap:6px}
+.qty-btn{
+  width:24px;height:24px;border-radius:6px;
+  background:var(--cream-dark);border:1px solid rgba(6,78,59,.15);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-size:.85rem;font-weight:700;color:var(--green-900);
+  transition:background var(--transition);
+}
+.qty-btn:hover{background:rgba(6,78,59,.12)}
+.qty-val{font-size:.88rem;font-weight:600;min-width:18px;text-align:center}
+.cart-item-price{font-size:.85rem;font-weight:600;color:var(--green-800);min-width:44px;text-align:right}
+.cart-totals{border-top:2px solid var(--cream-dark);padding-top:16px;display:flex;flex-direction:column;gap:8px}
+.cart-row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--charcoal-light)}
+.cart-row.total{font-size:1.05rem;font-weight:700;color:var(--charcoal)}
+.cart-divider{border:none;border-top:1px dashed rgba(6,78,59,.15);margin:4px 0}
+/* Order form */
+.order-form{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.form-field label{font-size:.82rem;font-weight:600;color:var(--green-900);display:block;margin-bottom:4px}
+.form-field input,.form-field select,.form-field textarea{
+  width:100%;padding:10px 12px;border:1.5px solid rgba(6,78,59,.2);
+  border-radius:8px;font-family:'Karla',sans-serif;font-size:.88rem;
+  background:#fdfaf5;color:var(--charcoal);
+  transition:border-color var(--transition);
+}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+  outline:none;border-color:var(--green-800);
+}
+.form-field textarea{resize:vertical;min-height:68px}
+.btn-place-order{
+  width:100%;background:var(--gold-500);color:#fff;border:none;
+  padding:14px;border-radius:10px;font-family:'Karla',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.04em;
+  margin-top:4px;transition:background var(--transition),transform var(--transition);
+  box-shadow:var(--shadow-gold);
+}
+.btn-place-order:hover{background:var(--gold-700);transform:translateY(-1px)}
+
+/* Floating cart widget */
+.cart-fab{
+  position:fixed;bottom:32px;right:32px;z-index:500;
+  background:var(--green-900);color:#fff;border:none;
+  width:56px;height:56px;border-radius:50%;cursor:pointer;
+  box-shadow:0 4px 20px rgba(6,78,59,.35);
+  display:none;align-items:center;justify-content:center;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.cart-fab:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(6,78,59,.4)}
+.cart-fab svg{width:24px;height:24px;fill:#fff}
+.cart-fab-badge{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--gold-500);color:#fff;
+  font-size:.7rem;font-weight:700;
+  min-width:20px;height:20px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;
+}
+
+/* Confirmation modal */
+.modal-overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.55);backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
+.modal-overlay.open{display:flex}
+.modal-box{
+  background:#fff;border-radius:20px;padding:48px 40px;
+  max-width:460px;width:100%;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.2);
+}
+.modal-icon{
+  width:72px;height:72px;background:rgba(6,78,59,.1);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+}
+.modal-icon svg{width:36px;height:36px;fill:var(--green-800)}
+.modal-box h3{font-size:1.6rem;color:var(--green-900);margin-bottom:10px}
+.modal-box p{color:var(--charcoal-light);font-size:.95rem;line-height:1.7}
+.modal-detail{
+  background:var(--cream-dark);border-radius:var(--radius);
+  padding:16px;margin:20px 0;text-align:left;font-size:.88rem;
+  color:var(--charcoal);line-height:1.8;
+}
+.btn-modal-close{
+  background:var(--green-900);color:#fff;border:none;
+  padding:12px 32px;border-radius:10px;font-family:'Karla',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;
+  transition:background var(--transition);
+}
+.btn-modal-close:hover{background:var(--green-700)}
+
+/* ══════════════════════════════════════════
+   HOURS & LOCATION
+══════════════════════════════════════════ */
+#location{padding:100px 24px;background:var(--cream-dark)}
+.location-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.hours-card{background:#fff;border-radius:16px;padding:36px;box-shadow:var(--shadow-warm)}
+.hours-card h3{font-size:1.3rem;color:var(--green-900);margin-bottom:24px}
+.hours-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid rgba(6,78,59,.07);
+  font-size:.92rem;
+}
+.hours-row:last-child{border-bottom:none}
+.hours-day{font-weight:600;color:var(--charcoal)}
+.hours-time{color:var(--charcoal-light)}
+.hours-today{color:var(--green-800);font-weight:700}
+.contact-card{background:var(--green-900);color:#fdfaf5;border-radius:16px;padding:36px;box-shadow:var(--shadow-warm)}
+.contact-card h3{font-size:1.3rem;margin-bottom:24px}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px}
+.contact-item:last-of-type{margin-bottom:28px}
+.contact-icon{width:40px;height:40px;background:rgba(202,138,4,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.contact-icon svg{width:18px;height:18px;fill:var(--gold-400)}
+.contact-item strong{display:block;font-size:.8rem;opacity:.65;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.contact-item span{font-size:.95rem}
+.contact-item a{color:#fdfaf5;text-decoration:underline;text-underline-offset:3px}
+.map-placeholder{
+  background:linear-gradient(135deg,rgba(202,138,4,.12) 0%,rgba(6,95,70,.12) 100%);
+  border:2px solid rgba(202,138,4,.25);border-radius:var(--radius);
+  height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:rgba(253,250,245,.7);font-size:.88rem;margin-bottom:20px;
+}
+.map-placeholder svg{width:32px;height:32px;fill:var(--gold-400)}
+.btn-directions{
+  width:100%;background:var(--gold-500);color:#fff;border:none;
+  padding:12px;border-radius:10px;font-family:'Karla',sans-serif;
+  font-size:.92rem;font-weight:700;cursor:pointer;
+  transition:background var(--transition);display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn-directions:hover{background:var(--gold-700)}
+.btn-directions svg{width:16px;height:16px;fill:#fff}
+
+/* ══════════════════════════════════════════
+   GALLERY
+══════════════════════════════════════════ */
+#gallery{padding:100px 24px;background:var(--cream)}
+.gallery-grid{
+  max-width:1100px;margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:200px;
+  gap:16px;
+}
+.gallery-tile{border-radius:var(--radius);overflow:hidden;position:relative}
+.gallery-tile:nth-child(1){grid-row:span 2}
+.gallery-tile:nth-child(4){grid-row:span 2}
+.gallery-tile img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;
+  transition:transform 400ms ease;
+}
+.gallery-tile:hover img{transform:scale(1.06)}
+.gallery-tile-inner{
+  position:absolute;inset:0;
+  display:flex;align-items:flex-end;padding:20px;
+  background:linear-gradient(to top,rgba(6,78,59,.72) 0%,rgba(0,0,0,.1) 50%,transparent 100%);
+  z-index:1;
+}
+.gallery-caption{color:#fdfaf5;font-size:.82rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.95}
+
+/* ══════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════ */
+footer{background:var(--charcoal);color:rgba(253,250,245,.8);padding:60px 24px 32px}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.footer-brand h3{font-family:'Playfair Display SC',serif;font-size:1.4rem;color:#fdfaf5;margin-bottom:10px}
+.footer-brand h3 span{color:var(--gold-400)}
+.footer-brand p{font-size:.88rem;line-height:1.7;opacity:.7;max-width:260px}
+.footer-socials{display:flex;gap:12px;margin-top:20px}
+.social-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;
+  transition:background var(--transition);cursor:pointer;
+}
+.social-icon:hover{background:rgba(202,138,4,.25)}
+.social-icon svg{width:16px;height:16px;fill:rgba(253,250,245,.7)}
+.footer-col h4{font-size:.88rem;font-weight:700;color:#fdfaf5;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col li a{font-size:.88rem;opacity:.65;transition:opacity var(--transition)}
+.footer-col li a:hover{opacity:1}
+.footer-col .footer-detail{font-size:.85rem;opacity:.65;line-height:1.7}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.07);
+  padding-top:24px;display:flex;justify-content:space-between;align-items:center;
+  font-size:.8rem;opacity:.45;flex-wrap:wrap;gap:12px;
+}
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media(max-width:900px){
+  .about-inner,.location-inner{grid-template-columns:1fr;gap:40px}
+  .about-deco{order:-1}
+  .order-layout{grid-template-columns:1fr}
+  .cart-sidebar{position:static}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .gallery-tile:nth-child(1),.gallery-tile:nth-child(4){grid-row:span 1}
+}
+@media(max-width:640px){
+  .nav-links,.btn-order-nav{display:none}
+  .hamburger{display:flex}
+  .features-inner{grid-template-columns:1fr;gap:24px}
+  .footer-top{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .order-panel.active{grid-template-columns:1fr}
+  .menu-panel.active{grid-template-columns:1fr}
+  .hero-ctas{flex-direction:column;align-items:center}
+  .pickup-banner{flex-direction:column;text-align:center}
+  .cart-fab{display:flex}
+  .menu-category-banner{height:130px}
+  .deco-photo{height:180px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="nav-logo brand">Ginger <span>Thai</span></div>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#order">Order</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#location">Hours</a></li>
+      <li><a href="#location">Contact</a></li>
+    </ul>
+    <button class="btn-order-nav" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button>
+    <button class="hamburger" aria-label="Open menu" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#menu" onclick="closeMobileMenu()">Menu</a></li>
+    <li><a href="#order" onclick="closeMobileMenu()">Order Pickup</a></li>
+    <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+    <li><a href="#location" onclick="closeMobileMenu()">Hours &amp; Location</a></li>
+    <li><button class="btn-order-nav" onclick="closeMobileMenu();document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Now</button></li>
+  </ul>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero" aria-label="Welcome to Ginger Thai">
+  <div class="hero-deco"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Katy's Premier Thai Restaurant</div>
+    <h1>Authentic Thai Cuisine<br>in <em>Katy, TX</em></h1>
+    <p class="hero-sub">Traditional recipes crafted with fresh ingredients, bold spices, and the warmth of Thailand — served in the heart of Cinco Ranch.</p>
+    <div class="hero-ctas">
+      <button class="btn-primary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order Pickup</button>
+      <button class="btn-secondary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+    </div>
+  </div>
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="scroll-arrow"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section id="features" aria-label="Why Ginger Thai">
+  <div class="features-inner">
+    <div>
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <h3>Authentic Recipes</h3>
+      <p>Time-honored Thai recipes passed through generations, prepared with traditional techniques and spices.</p>
+    </div>
+    <div>
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 3a3 3 0 110 6 3 3 0 010-6zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+      </div>
+      <h3>Fresh Ingredients</h3>
+      <p>Every dish made to order with the freshest produce, quality meats, and house-made sauces.</p>
+    </div>
+    <div>
+      <div class="feat-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <h3>Easy Pickup Ordering</h3>
+      <p>Order online for quick, convenient pickup. Ready when you are — no wait, no hassle.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about" aria-labelledby="about-heading">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-tag">Our Story</div>
+      <h2 id="about-heading">A Taste of Thailand<br>in Cinco Ranch</h2>
+      <p>Ginger Thai has been bringing the authentic flavors of Thailand to the Katy community for years. Nestled in the heart of Cinco Ranch, we're more than a restaurant — we're a gathering place for families, friends, and anyone who appreciates food made with real care.</p>
+      <p>Our chefs draw on traditional Thai culinary heritage, using recipes refined over decades. From the fragrant galanga and lemongrass in our Tom Kha to the perfectly balanced heat of our Jungle Curry, every dish is an expression of authentic Thai cooking.</p>
+      <p>We proudly serve the Katy community and welcome you to experience Thailand's vibrant cuisine without leaving home.</p>
+      <div class="about-info">
+        <div class="about-info-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span>27110 Cinco Ranch Blvd, Suite 1100, Katy, TX 77494</span>
+        </div>
+        <div class="about-info-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          <a href="tel:+12813947077"><span>(281) 394-7077</span></a>
+        </div>
+        <div class="about-info-item">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+          <span>Mon–Thu 11am–9:30pm · Fri 11am–10pm · Sat 11:30am–10pm · Sun 11:30am–9pm</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-deco">
+      <div class="deco-frame">
+        <img class="deco-photo" src="images/restaurant-interior.jpg" alt="Warm restaurant interior with inviting ambiance" loading="lazy">
+        <div class="deco-content">
+          <span class="deco-number">10+</span>
+          <span class="deco-label">Years Serving Katy</span>
+          <div class="deco-divider"></div>
+          <p class="deco-quote">"Every dish we make carries the warmth of Thailand — we cook the way our families taught us."</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MENU ══ -->
+<section id="menu" aria-labelledby="menu-heading">
+  <div class="section-header">
+    <div class="section-tag">What We Offer</div>
+    <h2 id="menu-heading">Our Menu</h2>
+    <p>Explore our full menu of authentic Thai dishes</p>
+  </div>
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab(this,'appetizers')">Appetizers</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'soups')">Soups &amp; Salads</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'curries')">Curries</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'entrees')">Entrées</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'noodles')">Noodles &amp; Rice</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'specials')">Chef's Specials</button>
+      <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'desserts')">Desserts &amp; Drinks</button>
+    </div>
+
+    <div class="menu-panel active" id="tab-appetizers" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-soups" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-curries" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-entrees" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-noodles" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-specials" role="tabpanel"></div>
+    <div class="menu-panel" id="tab-desserts" role="tabpanel"></div>
+  </div>
+</section>
+
+<!-- ══ ORDER ══ -->
+<section id="order" aria-labelledby="order-heading">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="section-header" style="text-align:left">
+      <div class="section-tag">Online Ordering</div>
+      <h2 id="order-heading">Order for Pickup</h2>
+    </div>
+    <div class="pickup-banner" role="alert">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>
+      <div>
+        <strong>PICKUP ONLY — We Do Not Offer Delivery</strong>
+        <span>Place your order below and pick it up at 27110 Cinco Ranch Blvd, Suite 1100, Katy TX.</span>
+      </div>
+    </div>
+    <div class="order-layout">
+      <div>
+        <div class="order-tabs" role="tablist" aria-label="Order menu categories">
+          <button class="order-tab-btn active" role="tab" onclick="switchOrderTab(this,'o-appetizers')">Appetizers</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-soups')">Soups &amp; Salads</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-curries')">Curries</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-entrees')">Entrées</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-noodles')">Noodles &amp; Rice</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-specials')">Chef's Specials</button>
+          <button class="order-tab-btn" role="tab" onclick="switchOrderTab(this,'o-desserts')">Desserts &amp; Drinks</button>
+        </div>
+        <div class="order-panel active" id="tab-o-appetizers" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-soups" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-curries" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-entrees" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-noodles" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-specials" role="tabpanel"></div>
+        <div class="order-panel" id="tab-o-desserts" role="tabpanel"></div>
+      </div>
+      <!-- Cart Sidebar -->
+      <div class="cart-sidebar" aria-label="Your order">
+        <div class="cart-header">
+          <h3>Your Order</h3>
+          <div class="cart-count-badge" id="cartBadge">0</div>
+        </div>
+        <div id="cartEmpty" class="cart-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.46 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          <p>Your cart is empty.<br>Add items from the menu.</p>
+        </div>
+        <div id="cartItems" class="cart-items" style="display:none"></div>
+        <div id="cartTotals" class="cart-totals" style="display:none">
+          <div class="cart-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+          <div class="cart-row"><span>Tax (8.25%)</span><span id="cartTax">$0.00</span></div>
+          <hr class="cart-divider">
+          <div class="cart-row total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+        </div>
+        <div class="order-form" id="orderForm" style="display:none">
+          <div class="form-field">
+            <label for="custName">Your Name</label>
+            <input type="text" id="custName" placeholder="Jane Smith" aria-required="true" autocomplete="name">
+          </div>
+          <div class="form-field">
+            <label for="custPhone">Phone Number</label>
+            <input type="tel" id="custPhone" placeholder="(281) 555-0000" aria-required="true" autocomplete="tel">
+          </div>
+          <div class="form-field">
+            <label for="pickupTime">Pickup Time</label>
+            <select id="pickupTime" aria-required="true"></select>
+          </div>
+          <div class="form-field">
+            <label for="specialInstructions">Special Instructions</label>
+            <textarea id="specialInstructions" placeholder="Allergies, spice level, etc."></textarea>
+          </div>
+          <button class="btn-place-order" onclick="placeOrder()">Place Pickup Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LOCATION ══ -->
+<section id="location" aria-labelledby="location-heading">
+  <div class="section-header">
+    <div class="section-tag">Find Us</div>
+    <h2 id="location-heading">Hours &amp; Location</h2>
+  </div>
+  <div class="location-inner">
+    <div class="hours-card">
+      <h3>Restaurant Hours</h3>
+      <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">11:00 AM – 9:30 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">11:00 AM – 9:30 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">11:00 AM – 9:30 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">11:00 AM – 9:30 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">11:00 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-time">11:30 AM – 10:00 PM</span></div>
+      <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">11:30 AM – 9:00 PM</span></div>
+      <div style="margin-top:20px;padding:14px;background:rgba(6,78,59,.07);border-radius:10px;font-size:.85rem;color:var(--green-800)">
+        <strong>Lunch Specials</strong> available Mon–Fri, 11am–3pm.<br>Includes egg roll &amp; house salad.
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3>Visit Us</h3>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+        <div><strong>Address</strong><span>27110 Cinco Ranch Blvd, Suite 1100<br>Katy, TX 77494</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+        <div><strong>Phone</strong><a href="tel:+12813947077"><span>(281) 394-7077</span></a></div>
+      </div>
+      <div class="map-placeholder" aria-label="Map location of Ginger Thai">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        <span>27110 Cinco Ranch Blvd<br>Katy, TX 77494</span>
+      </div>
+      <a href="https://maps.google.com/?q=27110+Cinco+Ranch+Blvd+Katy+TX+77494" target="_blank" rel="noopener noreferrer">
+        <button class="btn-directions">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 00-1.42 0l-9 9a1 1 0 000 1.42l9 9a1 1 0 001.42 0l9-9a1 1 0 000-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 011-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+          Get Directions
+        </button>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section id="gallery" aria-labelledby="gallery-heading">
+  <div class="section-header">
+    <div class="section-tag">Gallery</div>
+    <h2 id="gallery-heading">A Feast for the Eyes</h2>
+    <p>A glimpse into our kitchen and dining experience</p>
+  </div>
+  <div class="gallery-grid" style="max-width:1100px;margin:0 auto">
+    <div class="gallery-tile">
+      <img src="images/pad-thai.jpg" alt="Pad Thai noodles" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Pad Thai</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/thai-curry.jpg" alt="Thai green curry" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Green Curry</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/tom-yum-soup.jpg" alt="Tom Kha soup" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Tom Kha Soup</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/thai-food-spread.jpg" alt="Chef's special dishes" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Chef's Specials</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/restaurant-interior.jpg" alt="Restaurant dining interior" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Our Dining Room</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/thai-appetizers.jpg" alt="Thai appetizers" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Thai Appetizers</span></div>
+    </div>
+    <div class="gallery-tile">
+      <img src="images/thai-dessert.jpg" alt="Mango sticky rice dessert" loading="lazy">
+      <div class="gallery-tile-inner"><span class="gallery-caption">Mango Sticky Rice</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3 class="brand">Ginger <span>Thai</span></h3>
+        <p>Authentic Thai cuisine served with warmth and tradition in the heart of Cinco Ranch, Katy TX.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook" class="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path fill="var(--charcoal)" d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zm1.5-4.87h.01"/></svg>
+          </a>
+          <a href="https://www.yelp.com/biz/ginger-thai-katy" target="_blank" rel="noopener noreferrer" aria-label="Yelp" class="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12.017 24c6.624 0 11.99-5.367 11.99-11.987C24.007 5.367 18.641 0 12.017 0z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#order">Order Pickup</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#location">Hours &amp; Location</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p class="footer-detail">
+          27110 Cinco Ranch Blvd<br>Suite 1100<br>Katy, TX 77494<br><br>
+          <a href="tel:+12813947077" style="color:inherit;opacity:1">(281) 394-7077</a><br><br>
+          Mon–Thu: 11am–9:30pm<br>
+          Fri: 11am–10pm<br>
+          Sat: 11:30am–10pm<br>
+          Sun: 11:30am–9pm
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Ginger Thai. All rights reserved.</span>
+      <span>27110 Cinco Ranch Blvd, Katy, TX 77494</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══ FLOATING CART FAB ══ -->
+<button class="cart-fab" id="cartFab" aria-label="View cart" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 6.9 18 9 18h12v-2H9.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0023.46 5H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+  <span class="cart-fab-badge" id="cartFabBadge">0</span>
+</button>
+
+<!-- ══ CONFIRMATION MODAL ══ -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-box">
+    <div class="modal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+    <h3 id="modal-title">Order Confirmed!</h3>
+    <p>Thank you! Your pickup order has been received. We'll have it ready for you shortly.</p>
+    <div class="modal-detail" id="modalDetail"></div>
+    <button class="btn-modal-close" onclick="closeModal()">Done</button>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════
+// MENU DATA
+// ══════════════════════════════════════════
+const MENU = {
+  appetizers: [
+    {name:'Fish Cakes',desc:'Ground fish, curry paste, golden fried, served with cucumber sauce',price:7.25},
+    {name:'Sampler Platter',desc:'Chicken satay, dumpling, cheese roll, soft spring roll and egg roll',price:14.95},
+    {name:'Dumplings',desc:'Steamed rice tart filled with pork, shrimp and mushrooms',price:6.50},
+    {name:'Cheese Rolls',desc:'Cream cheese, onion, mushroom, lightly fried',price:6.50},
+    {name:'Egg Rolls',desc:'Minced pork, shrimp, clear noodle, carrot',price:6.50},
+    {name:'Fried Tofu',desc:'Served with ground peanuts, sweet and sour sauce',price:6.25},
+    {name:'Chicken Satay',desc:'Charbroiled chicken on bamboo skewers with peanut sauce',price:7.25},
+    {name:'Edamame',desc:'Lightly salted steamed soybeans',price:4.95},
+    {name:'Seaweed Salad',desc:'Fresh seaweed with sesame dressing',price:6.50},
+    {name:'Soft Spring Rolls',desc:'Shrimp or chicken wrapped in fresh rice paper',price:6.50},
+    {name:'Soft Shell Crab',desc:'Crispy soft shell crab lightly fried',price:8.95},
+    {name:'Thai Chicken Lettuce Wraps',desc:'Seasoned minced chicken served in crisp lettuce cups',price:11.95,spice:'mild'},
+    {name:'Coconut Shrimp',desc:'Crispy coconut-battered shrimp with dipping sauce',price:8.95},
+  ],
+  soups: [
+    {name:'Tom Kha Chicken',desc:'Sliced chicken, galanga, lemongrass, white mushroom, lime juice and coconut milk',price:6.00,spice:'mild'},
+    {name:'Tom Yum Chicken',desc:'Sliced chicken, lemongrass, galanga, mushroom, lime juice and cilantro',price:6.00,spice:'spicy'},
+    {name:'Tom Yum Shrimp',desc:'Shrimp, lemongrass, galanga, mushroom, lime juice and cilantro',price:7.00,spice:'spicy'},
+    {name:'Crystal Noodle Soup',desc:'Minced chicken, napa, crystal noodle and chicken broth',price:6.00},
+    {name:'Miso Soup',desc:'Traditional Japanese-style miso with tofu and seaweed',price:4.50},
+    {name:'Wonton Soup',desc:'Handmade wontons in savory broth',price:10.50},
+    {name:'Fire Pot Tom Kha Chicken',desc:'Large serving of Tom Kha in a dramatic fire pot presentation',price:16.00,spice:'mild'},
+    {name:'Fire Pot Tom Yum Shrimp',desc:'Large serving of Tom Yum Shrimp in a fire pot',price:19.00,spice:'spicy'},
+    {name:'House Salad',desc:'Garden salad with house ginger dressing',price:7.50},
+    {name:'Papaya Salad',desc:'Shredded green papaya, tomato, peanut, chili, lime juice and fish sauce',price:10.50,spice:'spicy'},
+    {name:'Larb',desc:'Minced chicken, red onion, roasted rice, cilantro, lime and chili',price:13.95,spice:'spicy'},
+    {name:'Yum Nur',desc:'Grilled steak, tomato, cucumber, onion, lime and chili',price:15.95,spice:'spicy'},
+    {name:'Yum Woon Sen',desc:'Crystal noodle, grounded chicken, squid, shrimp, onion, lime juice and chili',price:14.95,spice:'spicy'},
+  ],
+  curries: [
+    {name:'Green Curry',desc:'Green curry paste, coconut milk, bamboo, green bean, eggplant, basil and jalapeño',price:12.99,spice:'spicy'},
+    {name:'Red Curry',desc:'Red curry paste, coconut milk, bamboo, basil and jalapeño',price:12.99,spice:'spicy'},
+    {name:'Yellow Curry',desc:'Yellow curry paste, coconut milk, carrot, potato and yellow onion',price:12.99},
+    {name:'Panang Curry',desc:'Panang curry paste, coconut milk, bell pepper and basil',price:12.99,spice:'spicy'},
+    {name:'Massamun Curry',desc:'Sweet mild curry paste, coconut milk, carrot, potato, yellow onion and roasted peanut',price:12.99,spice:'mild'},
+    {name:'Jungle Curry',desc:'Red curry paste, jalapeño, eggplant, green bean, bamboo, zucchini, basil — no coconut milk',price:12.99,spice:'hot'},
+    {name:'Pineapple Curry Duck',desc:'Duck, pineapple, tomato, basil, red curry paste and coconut milk',price:16.50,spice:'spicy'},
+  ],
+  entrees: [
+    {name:'Taste of Ginger',desc:'Ginger, onion, mushroom, carrot, celery, broccoli and snow peas',price:12.99},
+    {name:'Taste of Garlic',desc:'Mixed vegetables in savory garlic sauce',price:12.99},
+    {name:'Taste of Basil',desc:'Basil, jalapeño, green bean, chili and onion',price:12.99,spice:'spicy'},
+    {name:'Cashew Nut',desc:'Pineapple, bell pepper and onion with roasted cashews',price:12.99,spice:'mild'},
+    {name:'Chicken Peanut Sauce',desc:'Sliced chicken, green bean, carrot, onion and peanut sauce',price:12.99},
+    {name:'Spicy Eggplant',desc:'Eggplant, chili, jalapeño and basil',price:12.00,spice:'spicy'},
+    {name:'Pad Woon Sen',desc:'Clear noodle, egg, garlic, carrot, onion, tomato, bean sprout, mushroom',price:12.99},
+    {name:'Veggie Lover',desc:'Mixed vegetables in light brown sauce',price:12.99},
+    {name:'Sesame Chicken',desc:'Crispy chicken tossed in savory sesame sauce',price:14.00},
+    {name:'Tiger Cry',desc:'Grilled steak, onion, scallion, mushroom, bell pepper and spicy Thai salsa',price:16.00,spice:'mild'},
+    {name:'Chicken Teriyaki',desc:'Grilled chicken glazed with teriyaki sauce, served with rice',price:15.00},
+    {name:'Beef Teriyaki',desc:'Grilled beef glazed with teriyaki sauce, served with rice',price:15.00},
+  ],
+  noodles: [
+    {name:'Pad Thai',desc:'Rice noodle, egg, ground peanut, green onion and bean sprout',price:11.99},
+    {name:'Pad Kee Mao',desc:'Flat rice noodle, egg, tomato, jalapeño, broccoli, chili, bamboo and basil',price:11.99,spice:'spicy'},
+    {name:'Pad Se Ewe',desc:'Flat rice noodle, Chinese broccoli, egg, bean sprout and brown soy sauce',price:11.99},
+    {name:'Lo Mein',desc:'Stir-fried noodle with Chinese broccoli, carrot, mushroom, green onion and snow pea',price:11.99},
+    {name:'Basil Fried Rice',desc:'Rice, egg, basil, jalapeño pepper, broccoli and chili',price:11.99,spice:'spicy'},
+    {name:'Pineapple Fried Rice',desc:'Rice, egg, pineapple, onion, scallion, raisin and cashew nut',price:11.99},
+    {name:'Original Fried Rice',desc:'Rice, tomato, egg, scallion, onion and garlic',price:11.99},
+    {name:'Crab Fried Rice',desc:'Rice, crab meat, egg, scallion, onion and garlic',price:16.00},
+    {name:'Combination Fried Rice',desc:'Rice, shrimp, chicken, beef, pork, tomato, egg, scallion, onion and garlic',price:17.00},
+    {name:'Curry Chicken Noodle Soup',desc:'Rich curry broth with chicken and noodles',price:13.00,spice:'mild'},
+    {name:'Charcoal Pork',desc:'Charcoal grilled pork on lettuce with vermicelli noodles',price:14.00},
+  ],
+  specials: [
+    {name:'Basil Duck',desc:'Duck, basil, jalapeño, green bean, chili, garlic and onion',price:16.50,spice:'spicy'},
+    {name:'Ginger Duck',desc:'Duck, ginger, onion, mushroom, carrot, celery, broccoli and snow pea',price:16.50},
+    {name:'Tamarind Duck',desc:'Crispy duck, mixed vegetable, sweet and sour tamarind sauce',price:20.95},
+    {name:'Pineapple Curry Duck',desc:'Duck, pineapple, tomato, basil, red curry paste and coconut milk',price:16.50,spice:'spicy'},
+    {name:'Basil Seafood',desc:'Shrimp, squid, mussel, scallop, onion, mushroom, green bean, chili and basil',price:16.50,spice:'spicy'},
+    {name:'Garlic Fish',desc:'Deep fried fish fillet, mixed vegetables and garlic sauce',price:15.95},
+    {name:'Mango Fish',desc:'Lightly battered and fried fish fillet with spicy mango salad',price:19.95,spice:'spicy'},
+    {name:'Triple Spicy Fish',desc:'Battered and fried fish fillet with chili sauce',price:19.95,spice:'hot'},
+    {name:'Whole Tilapia',desc:'Whole tilapia prepared to your preference',price:17.95},
+    {name:'Whole Red Snapper',desc:'Whole red snapper, market fresh',price:24.95},
+    {name:'Soft Shell Crab Special',desc:'Crispy soft shell crab with spicy basil sauce',price:20.95,spice:'spicy'},
+  ],
+  desserts: [
+    {name:'Sticky Rice with Egg Custard',desc:'Traditional Thai sweet sticky rice with creamy egg custard',price:7.00},
+    {name:'Sticky Rice with Coconut Ice Cream',desc:'Fragrant sticky rice with rich coconut ice cream',price:7.00},
+    {name:'Fried Banana with Coconut Ice Cream',desc:'Crispy golden fried banana with coconut ice cream',price:8.00},
+    {name:'Fried Ice Cream',desc:'A Thai dessert classic — crispy outside, cold inside',price:5.00},
+    {name:'Ice Cream',desc:"Ask server for today's flavors",price:4.00},
+    {name:'Thai Iced Tea',desc:'Classic sweet Thai tea with cream',price:3.25},
+    {name:'Thai Iced Coffee',desc:'Strong Thai coffee sweetened with cream',price:3.25},
+    {name:'Coconut Juice',desc:'Fresh coconut juice, lightly sweet',price:3.00},
+    {name:'Iced Tea',desc:'House brewed unsweetened iced tea',price:2.25},
+    {name:'Lemonade',desc:'Fresh squeezed lemonade',price:2.50},
+    {name:'Soda',desc:'Coke, Diet Coke, Sprite, Dr Pepper',price:2.00},
+  ]
+};
+
+// Category photo banners for menu tabs
+const CAT_BANNERS = {
+  appetizers: {img:'images/thai-appetizers.jpg', label:'Appetizers'},
+  soups:      {img:'images/tom-yum-soup.jpg',    label:'Soups & Salads'},
+  curries:    {img:'images/thai-curry.jpg',       label:'Curries'},
+  entrees:    {img:'images/thai-food-spread.jpg', label:'Entrées'},
+  noodles:    {img:'images/pad-thai.jpg',         label:'Noodles & Rice'},
+  specials:   {img:'images/thai-food-spread.jpg', label:"Chef's Specials"},
+  desserts:   {img:'images/thai-dessert.jpg',     label:'Desserts & Drinks'},
+};
+
+// ══════════════════════════════════════════
+// RENDER MENU & ORDER PANELS
+// ══════════════════════════════════════════
+function spiceTag(spice){
+  if(!spice) return '';
+  const labels={mild:'Mild',spicy:'Spicy',hot:'🌶 Hot'};
+  return `<span class="menu-spice spice-${spice}">${labels[spice]||spice}</span>`;
+}
+
+function safeEncode(item){
+  return encodeURIComponent(JSON.stringify(item));
+}
+
+function renderMenuPanels(){
+  Object.entries(MENU).forEach(([cat, items])=>{
+    // browse menu panel
+    const panel = document.getElementById('tab-'+cat);
+    if(panel){
+      const banner = CAT_BANNERS[cat];
+      const bannerHtml = banner ? `
+        <div class="menu-category-banner">
+          <img src="${banner.img}" alt="${banner.label}" loading="lazy">
+          <div class="menu-category-banner-overlay"><h3>${banner.label}</h3></div>
+        </div>` : '';
+      panel.innerHTML = bannerHtml + items.map(item=>`
+        <div class="menu-card">
+          <div class="menu-card-top">
+            <h4>${item.name}</h4>
+            <span class="menu-price">$${item.price.toFixed(2)}</span>
+          </div>
+          ${item.desc?`<p>${item.desc}</p>`:''}
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px">
+            ${item.spice?spiceTag(item.spice):'<span></span>'}
+            <button class="btn-add" onclick="addToCart('${safeEncode(item)}')" aria-label="Add ${item.name} to cart">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              Add
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+    // order panel
+    const opanel = document.getElementById('tab-o-'+cat);
+    if(opanel){
+      opanel.innerHTML = items.map(item=>`
+        <div class="order-card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+            <h4>${item.name}</h4>
+            <span class="order-price">$${item.price.toFixed(2)}</span>
+          </div>
+          ${item.desc?`<p class="order-desc">${item.desc.length>70?item.desc.slice(0,70)+'…':item.desc}</p>`:''}
+          <button class="btn-add-order" onclick="addToCart('${safeEncode(item)}')" aria-label="Add ${item.name} to order">+ Add to Order</button>
+        </div>
+      `).join('');
+    }
+  });
+}
+
+// ══════════════════════════════════════════
+// TAB SWITCHING
+// ══════════════════════════════════════════
+function switchTab(btn, cat){
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  document.querySelectorAll('.menu-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  const p=document.getElementById('tab-'+cat);if(p)p.classList.add('active');
+}
+function switchOrderTab(btn, cat){
+  document.querySelectorAll('.order-tab-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+  document.querySelectorAll('.order-panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  const p=document.getElementById('tab-o-'+cat);if(p)p.classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// CART
+// ══════════════════════════════════════════
+let cart = [];
+
+function addToCart(encoded){
+  const item = JSON.parse(decodeURIComponent(encoded));
+  const existing = cart.find(c=>c.name===item.name);
+  if(existing){existing.qty++;}else{cart.push({...item,qty:1});}
+  renderCart();
+  flashFab();
+}
+
+function changeQty(name, delta){
+  const idx = cart.findIndex(c=>c.name===name);
+  if(idx<0) return;
+  cart[idx].qty += delta;
+  if(cart[idx].qty<=0) cart.splice(idx,1);
+  renderCart();
+}
+
+function renderCart(){
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartBadge').textContent = total;
+  document.getElementById('cartFabBadge').textContent = total;
+  document.getElementById('cartFab').style.display = total>0?'flex':'none';
+
+  if(total===0){
+    document.getElementById('cartEmpty').style.display='block';
+    document.getElementById('cartItems').style.display='none';
+    document.getElementById('cartTotals').style.display='none';
+    document.getElementById('orderForm').style.display='none';
+    return;
+  }
+  document.getElementById('cartEmpty').style.display='none';
+  document.getElementById('cartItems').style.display='flex';
+  document.getElementById('cartTotals').style.display='flex';
+  document.getElementById('orderForm').style.display='flex';
+
+  const sub = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const tax = sub*0.0825;
+  const tot = sub+tax;
+  document.getElementById('cartSubtotal').textContent='$'+sub.toFixed(2);
+  document.getElementById('cartTax').textContent='$'+tax.toFixed(2);
+  document.getElementById('cartTotal').textContent='$'+tot.toFixed(2);
+
+  document.getElementById('cartItems').innerHTML = cart.map(c=>`
+    <div class="cart-item">
+      <span class="cart-item-name">${c.name}</span>
+      <div class="cart-item-controls">
+        <button class="qty-btn" onclick="changeQty(${JSON.stringify(c.name)}, -1)" aria-label="Remove one ${c.name}">&#8722;</button>
+        <span class="qty-val">${c.qty}</span>
+        <button class="qty-btn" onclick="changeQty(${JSON.stringify(c.name)}, 1)" aria-label="Add one ${c.name}">+</button>
+      </div>
+      <span class="cart-item-price">$${(c.price*c.qty).toFixed(2)}</span>
+    </div>
+  `).join('');
+}
+
+function flashFab(){
+  const fab=document.getElementById('cartFab');
+  fab.style.transform='scale(1.18)';
+  setTimeout(()=>fab.style.transform='',200);
+}
+
+// ══════════════════════════════════════════
+// PICKUP TIME SLOTS
+// ══════════════════════════════════════════
+function buildTimeSlots(){
+  const sel = document.getElementById('pickupTime');
+  const now = new Date();
+  const slots = [];
+  let t = new Date(now.getTime()+20*60000);
+  t.setMinutes(Math.ceil(t.getMinutes()/15)*15,0,0);
+  const close = new Date(t);close.setHours(21,0,0,0);
+  while(t<=close){
+    const h=t.getHours(),m=t.getMinutes();
+    const label=(h>12?h-12:h)+':'+(m<10?'0'+m:m)+' '+(h>=12?'PM':'AM');
+    slots.push(label);
+    t=new Date(t.getTime()+15*60000);
+  }
+  if(!slots.length) slots.push('Call us at (281) 394-7077');
+  sel.innerHTML=slots.map(s=>`<option>${s}</option>`).join('');
+}
+
+// ══════════════════════════════════════════
+// PLACE ORDER
+// ══════════════════════════════════════════
+function placeOrder(){
+  const name=document.getElementById('custName').value.trim();
+  const phone=document.getElementById('custPhone').value.trim();
+  const time=document.getElementById('pickupTime').value;
+  if(!name){alert('Please enter your name.');document.getElementById('custName').focus();return;}
+  if(!phone){alert('Please enter your phone number.');document.getElementById('custPhone').focus();return;}
+  if(cart.length===0){alert('Your cart is empty.');return;}
+  const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const tax=sub*0.0825;
+  const tot=sub+tax;
+  document.getElementById('modalDetail').innerHTML=`
+    <strong>Name:</strong> ${name}<br>
+    <strong>Phone:</strong> ${phone}<br>
+    <strong>Pickup Time:</strong> ${time}<br>
+    <strong>Location:</strong> 27110 Cinco Ranch Blvd, Ste 1100<br><br>
+    <strong>Order:</strong><br>${cart.map(c=>`${c.qty}&times; ${c.name}`).join('<br>')}<br><br>
+    <strong>Total (incl. tax):</strong> $${tot.toFixed(2)}
+  `;
+  document.getElementById('confirmModal').classList.add('open');
+  cart=[];renderCart();
+  document.getElementById('custName').value='';
+  document.getElementById('custPhone').value='';
+  document.getElementById('specialInstructions').value='';
+}
+
+function closeModal(){
+  document.getElementById('confirmModal').classList.remove('open');
+}
+
+// ══════════════════════════════════════════
+// MOBILE MENU
+// ══════════════════════════════════════════
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMobileMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+
+// Close mobile menu when clicking a nav link
+document.addEventListener('click',function(e){
+  const menu=document.getElementById('mobileMenu');
+  const hamburger=document.querySelector('.hamburger');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !hamburger.contains(e.target)){
+    closeMobileMenu();
+  }
+});
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  renderMenuPanels();
+  buildTimeSlots();
+  document.getElementById('confirmModal').addEventListener('click',function(e){
+    if(e.target===this) closeModal();
+  });
+});
+</script>
+</body>
+</html>
